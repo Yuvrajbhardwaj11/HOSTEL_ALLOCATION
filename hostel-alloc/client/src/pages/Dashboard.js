@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import AllocationBrief from '../components/AllocationBrief';
 import { dashboardAPI } from '../utils/api';
 import { Users, DoorOpen, CheckCircle, Clock, TrendingUp, AlertCircle } from 'lucide-react';
 import {
@@ -107,6 +108,8 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+
+      <AllocationBrief />
 
       {/* Charts */}
       <div className="charts-grid">

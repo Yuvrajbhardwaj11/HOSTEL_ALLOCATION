@@ -32,6 +32,12 @@ HostelOS is a database-driven hostel allocation system built to fairly distribut
 
 ---
 
+## Allocation briefing
+
+Sign in as a warden or admin and select **Generate briefing** on the dashboard. The feature compares pending and waitlisted demand with open beds and suggests a next check. The numbers come from MongoDB. Only aggregate counts go to the language model, and generating a briefing makes no database changes.
+
+Set `OPENAI_API_KEY` on the backend to enable AI drafts. Optionally set `OPENAI_BRIEF_MODEL` to a compatible Chat Completions model. A rule-based capacity snapshot is available when the model is unconfigured or unavailable.
+
 ## ✅ Features
 
 | Feature | Description |

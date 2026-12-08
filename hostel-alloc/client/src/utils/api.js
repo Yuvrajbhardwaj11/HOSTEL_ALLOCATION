@@ -37,6 +37,7 @@ export const allocationsAPI = {
 
 export const dashboardAPI = {
   getStats: () => api.get('/api/dashboard/stats'),
+  getAllocationBrief: () => api.post('/api/dashboard/allocation-brief'),
 };
 
 export default api;

@@ -3,6 +3,7 @@ const router = express.Router();
 const Student = require('../models/Student');
 const Room = require('../models/Room');
 const Allocation = require('../models/Allocation');
+const { makeBrief } = require('../services/allocationBrief');
 const { protect, adminOnly } = require('../middleware/auth');
 
 router.get('/stats', protect, adminOnly, async (req, res) => {
@@ -51,6 +52,30 @@ router.get('/stats', protect, adminOnly, async (req, res) => {
     });
   } catch (err) {
     res.status(500).json({ message: err.message });
+  }
+});
+
+router.post('/allocation-brief', protect, adminOnly, async (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const [pending, waitlisted, beds] = await Promise.all([
+      Student.countDocuments({ allocationStatus: 'Pending' }),
+      Student.countDocuments({ allocationStatus: 'Waitlisted' }),
+      Room.aggregate([
+        { $match: { status: 'Available' } },
+        { $group: { _id: null, openBeds: { $sum: {
+          $max: [0, { $subtract: ['$capacity', { $ifNull: ['$currentOccupancy', 0] }] }],
+        } } } },
+      ]),
+    ]);
+    const facts = { pending, waitlisted, openBeds: beds[0]?.openBeds ?? 0 };
+    const brief = await makeBrief(facts, {
+      key: process.env.OPENAI_API_KEY,
+      model: process.env.OPENAI_BRIEF_MODEL,
+    });
+    res.json({ ...brief, facts });
+  } catch {
+    res.status(500).json({ message: 'Could not calculate the allocation briefing.' });
   }
 });
 
