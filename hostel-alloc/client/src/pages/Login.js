@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import api from '../utils/api';
 import toast from 'react-hot-toast';
 import { LogIn, UserPlus, Eye, EyeOff } from 'lucide-react';
 
@@ -11,6 +12,21 @@ export default function Login() {
   const [showPass, setShowPass] = useState(false);
   const { login, register } = useAuth();
   const navigate = useNavigate();
+  const [guide, setGuide] = useState('');
+  const [guideBusy, setGuideBusy] = useState(false);
+
+  async function getGuide(topic) {
+    setGuideBusy(true);
+    setGuide('');
+    try {
+      const { data } = await api.get('/api/student-guide/' + topic);
+      setGuide(data.text);
+    } catch {
+      setGuide('Could not load the checklist. Try again.');
+    } finally {
+      setGuideBusy(false);
+    }
+  }
 
   const handleChange = e => setForm(p => ({ ...p, [e.target.name]: e.target.value }));
 
@@ -85,6 +101,16 @@ export default function Login() {
             </button>
           </div>
         </div>
+        <section className="login-card" style={{ marginTop: 16 }}>
+          <h2>Student hostel guide</h2>
+          <p>Get a checklist before contacting the hostel office. No sign-in required.</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {[['apply', 'Prepare my application'], ['waitlist', 'Understand the waitlist'], ['accessibility', 'Request an accessible room']].map(([id, label]) => (
+              <button className="btn btn-primary" key={id} type="button" disabled={guideBusy} onClick={() => getGuide(id)}>{label}</button>
+            ))}
+          </div>
+          <p aria-live="polite" style={{ whiteSpace: 'pre-wrap' }}>{guideBusy ? 'Loading checklist…' : guide}</p>
+        </section>
       </div>
     </div>
   );

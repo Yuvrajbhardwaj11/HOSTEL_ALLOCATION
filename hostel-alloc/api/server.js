@@ -20,6 +20,8 @@ app.use('/api/rooms', require('./routes/rooms'));
 app.use('/api/allocations', require('./routes/allocations'));
 app.use('/api/dashboard', require('./routes/dashboard'));
 
+app.use('/api/student-guide', require('./routes/studentGuide'));
+
 // Health check
 app.get('/api/health', (req, res) => res.json({ status: 'OK', timestamp: new Date() }));
 
