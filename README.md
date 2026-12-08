@@ -1,5 +1,16 @@
 # 🏠 HostelOS — Hostel Allocation Management System
 
+## Interactive demo
+
+[Open the hosted HostelOS demo](https://yuvraj-app-lab.slimlark2.chatgpt.site#hostel)
+
+1. Open **Student guide** and try the application, waitlist, and accessibility checklists.
+2. In **Warden briefing**, switch between the sample capacity situations and generate a briefing.
+3. In the full app, sign in as a warden or admin to manage students and rooms, view occupancy, run automatic allocation, assign rooms manually, or record a vacancy. The briefing uses live MongoDB counts. The student guide also appears on the sign-in page.
+
+The hosted demo uses fictional counts and checklists. For live AI drafts, set `OPENAI_API_KEY` on the server. The full app requires MongoDB and a JWT secret. Before a public deployment, restrict privileged account registration to a trusted onboarding flow.
+
+
 > A full-stack **MERN** web application that automates fair and transparent hostel room distribution using a priority-based algorithm with predefined constraints.
 
 ![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=flat&logo=node.js&logoColor=white)
